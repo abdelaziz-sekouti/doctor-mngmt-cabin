@@ -23,7 +23,12 @@ import { appointmentService, doctorService } from '../services';
 
 const Dashboard = () => {
   const [appointments, setAppointments] = useState([]);
-  const [doctors, setDoctors] = useState([]);
+  const [doctors, setDoctors] = useState([
+    { id: '1', name: 'John Doe', specialty: 'Cardiology' },
+    { id: '2', name: 'Jane Smith', specialty: 'Dermatology' },
+    { id: '3', name: 'Emily Johnson', specialty: 'Pediatrics' },
+    
+  ]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingAppointment, setEditingAppointment] = useState(null);
@@ -545,7 +550,6 @@ const Dashboard = () => {
                     Doctor *
                   </label>
                   <select
-                    required
                     value={formData.doctorId}
                     onChange={(e) => setFormData({...formData, doctorId: e.target.value})}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
