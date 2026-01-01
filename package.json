@@ -1,0 +1,36 @@
+{
+  "name": "doctor-mngmt-cabin",
+  "version": "1.0.0",
+  "description": "Cabin Doctor Management System - Full-stack medical appointment and patient management",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "server"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../server && npm install",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd server && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build:frontend": "cd frontend && npm run build",
+    "start:backend": "cd server && npm start",
+    "test:api": "cd server && node test-api.js",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:all": "npm run lint:frontend"
+  },
+  "keywords": [
+    "doctor",
+    "clinic",
+    "appointment",
+    "healthcare",
+    "medical",
+    "react",
+    "nodejs",
+    "express"
+  ],
+  "author": "Cabin Doctor Team",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
